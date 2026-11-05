@@ -252,7 +252,93 @@ details.ans-box .ans-inner{padding:0 20px 18px}
       <p>反过来, 条件不满足时结论<strong>仍可能</strong>成立 (如 $f(x)=x^{2}$ 在 $[-1,1]$ 上), 这说明条件是<strong>充分非必要</strong>的.</p>
     </div>
 
-    <div class="sec-title">二、Rolle 定理的应用</div>
+    <div class="sec-title">二、Rolle 定理的证明</div>
+
+    <p>下面给出定理 1.1 的严格证明. 为便于对照, 把条件与结论压缩成一行: $f$ 在 $[a,b]$ 上<strong>连续</strong>、在 $(a,b)$ 内<strong>可导</strong>、且两端<strong>等值</strong> $f(a)=f(b)$, 要证的是至少存在一点 $\xi\in(a,b)$ 使 $f^{\prime}(\xi)=0$. 证明只用到两个工具: 闭区间上连续函数的最值定理与 Fermat 引理, 不需要任何构造.</p>
+
+    <div class="box-key">
+      <div class="title">证明思路: 把"水平切线"翻译成"内部极值点导数为零"</div>
+      <div class="step"><div class="step-num">1</div><div class="step-content">
+        <p>条件 (1) 说 $f$ 在闭区间上<strong>连续</strong>, 于是由最值定理, 它一定能取到最大值 $M$ 与最小值 $m$. 这一步只用到连续性, 不需要可导.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content">
+        <p>如果最大值与最小值相等, 函数就是常数, 导数处处为零, 结论显然成立.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content">
+        <p>如果 $M\gt m$, 条件 (3) $f(a)=f(b)$ 保证 $M$ 与 $m$ 中至少有一个<strong>不在端点</strong>取到, 于是区间内部有一个极值点 $\xi$. 再由条件 (2) 该点可导, 用<strong>Fermat 引理</strong>即得 $f^{\prime}(\xi)=0$.</p></div></div>
+    </div>
+
+    <div class="box-theorem">
+      <div class="thm-label">引理 1.1 (Fermat 引理)</div>
+      <p>若 $f(x)$ 在点 $x_{0}$ 的某邻域内有定义, 在 $x_{0}$ 处可导, 且对该邻域内一切 $x$ 有 $f(x)\leqslant f(x_{0})$ (或 $f(x)\geqslant f(x_{0})$), 则</p>
+      <div class="box-formula">$$f^{\prime}(x_{0})=0.$$</div>
+      <p><em>说明:</em> 引理的本质是"可导函数的极值点必为驻点". 极值点两侧的差商异号, 而导数作为双侧极限必须同时满足两个相反的符号约束, 只能为零.</p>
+    </div>
+
+    <div class="sec-sub">完整证明</div>
+
+    <div class="box-key">
+      <div class="title">先定位内部极值点, 再用 Fermat 引理</div>
+
+      <div class="step"><div class="step-num">1</div><div class="step-content">
+        <p><strong>最值存在.</strong> 由条件 (1), $f$ 在 $[a,b]$ 上连续. 由闭区间上连续函数的最值定理, 存在 $x_{1},x_{2}\in[a,b]$ 使得</p>
+        <div class="box-formula">$$f(x_{1})=M=\max_{[a,b]}f,\qquad f(x_{2})=m=\min_{[a,b]}f,\qquad m\leqslant f(x)\leqslant M\quad(\forall x\in[a,b]).$$</div>
+      </div></div>
+
+      <div class="step"><div class="step-num">2</div><div class="step-content">
+        <p><strong>情形一: $M=m$.</strong> 此时 $f(x)\equiv M$ 是常数. 由条件 (2), $f^{\prime}(x)=0$ 对一切 $x\in(a,b)$ 成立. 又因 $a\lt b$, 开区间 $(a,b)$ 非空, 任取 $\xi\in(a,b)$ 便有 $f^{\prime}(\xi)=0$, 结论成立.</p>
+      </div></div>
+
+      <div class="step"><div class="step-num">3</div><div class="step-content">
+        <p><strong>情形二: $M\gt m$.</strong> 记 $c=f(a)=f(b)$. 若同时有 $M=c$ 与 $m=c$, 则 $M=m$, 与假设矛盾, 所以 $M\neq c$ 与 $m\neq c$ 至少有一个成立.</p>
+        <p>(i) 若 $M\neq c$, 取使 $f(x_{1})=M$ 的 $x_{1}$, 则 $f(x_{1})\neq c=f(a)=f(b)$, 故 $x_{1}\neq a$ 且 $x_{1}\neq b$, 即 $x_{1}\in(a,b)$.</p>
+        <p>(ii) 若 $m\neq c$, 同法得 $x_{2}\in(a,b)$.</p>
+        <p>总之存在 $\xi\in(a,b)$ (取相应的 $x_{1}$ 或 $x_{2}$), 使 $f(\xi)$ 等于 $f$ 在 $[a,b]$ 上的最大或最小值. 于是 $\xi$ 也是 $f$ 在 $(a,b)$ 内的极值点.</p>
+      </div></div>
+
+      <div class="step"><div class="step-num">4</div><div class="step-content">
+        <p><strong>用 Fermat 引理.</strong> 只写 $f(\xi)=M$ 的情形, $f(\xi)=m$ 的情形完全对称. 因 $M$ 是最大值, 对一切 $x\in[a,b]$ 有 $f(x)\leqslant f(\xi)$, 即只要 $\xi+h\in[a,b]$, 就有</p>
+        <div class="box-formula">$$f(\xi+h)-f(\xi)\leqslant 0.$$</div>
+        <p>于是当 $h\gt 0$ 时 $\dfrac{f(\xi+h)-f(\xi)}{h}\leqslant 0$; 当 $h\lt 0$ 时 $\dfrac{f(\xi+h)-f(\xi)}{h}\geqslant 0$.</p>
+        <p>由条件 (2), $f$ 在 $\xi$ 处可导, 两个单侧极限都等于 $f^{\prime}(\xi)$. 对上两式分别取 $h\to 0^{+}$ 与 $h\to 0^{-}$, 由极限的保号性得</p>
+        <div class="box-formula">$$f^{\prime}(\xi)=\lim_{h\to 0^{+}}\frac{f(\xi+h)-f(\xi)}{h}\leqslant 0,\qquad f^{\prime}(\xi)=\lim_{h\to 0^{-}}\frac{f(\xi+h)-f(\xi)}{h}\geqslant 0,$$</div>
+        <p>两式同时成立, 故 $f^{\prime}(\xi)=0$. 若改设 $f(\xi)=m$, 上述两个不等号同时反向, 仍有 $f^{\prime}(\xi)\geqslant 0$ 且 $f^{\prime}(\xi)\leqslant 0$, 结论不变.</p>
+      </div></div>
+    </div>
+
+    <div class="info-box">
+      <strong>为什么必须分两种情形:</strong> 情形一中最值在端点也能取到 (常数函数处处都是最值), 无法保证内部存在极值点, 只能用"导数为零"平凡地得到结论;
+      情形二才真正用上条件 (3). 若不作区分, 直接断言"最大值必在内部取到", 逻辑上是有漏洞的.
+    </div>
+
+    <div class="sec-sub">三个条件在证明中的分工</div>
+    <table>
+      <tr><th style="width:20%">条件</th><th style="width:34%">在证明中的作用</th><th>减弱或去掉后的后果</th></tr>
+      <tr><td>(1) $[a,b]$ 上连续</td><td>保证最值 $M$, $m$ 存在 (最值定理的前提)</td>
+      <td>最值可能取不到, 第一步就垮: $f(x)=x\ (0\leqslant x\lt 1)$, $f(1)=0$ 在 $[0,1]$ 上无最大值, 而 $f^{\prime}(x)\equiv 1\neq 0$</td></tr>
+      <tr><td>(2) $(a,b)$ 内可导</td><td>保证在内部极值点处可使用 Fermat 引理</td>
+      <td>内部极值点可能"尖"而不可导: $f(x)=|x|$ 在 $[-1,1]$ 上, $\xi=0$ 处不可导, 且 $f^{\prime}(x)=\pm 1$ 处处不为零</td></tr>
+      <tr><td>(3) $f(a)=f(b)$</td><td>保证 $M$ 与 $m$ 至少有一个在 $(a,b)$ 内部取到</td>
+      <td>最值可以只在端点取到: $f(x)=x$ 在 $[0,1]$ 上连续可导, 但 $f^{\prime}(x)\equiv 1\neq 0$</td></tr>
+    </table>
+
+    <div class="sec-sub">适用条件与常见误解</div>
+
+    <div class="box-warning">
+      <div class="warn-label">五点辨析</div>
+      <p>(1) <strong>只保证存在, 不保证唯一.</strong> 如 $f(x)=\sin x$ 在 $[0,2\pi]$ 上, $\xi=\dfrac{\pi}{2}$ 与 $\xi=\dfrac{3\pi}{2}$ 都满足 $f^{\prime}(\xi)=0$. 定理也不提供求 $\xi$ 的方法.</p>
+      <p>(2) <strong>$\xi$ 必须严格落在开区间内.</strong> 端点处的导数不必为零, 甚至不必存在, 定理完全没有用到端点的导数.</p>
+      <p>(3) <strong>条件 (2) 只要求开区间可导.</strong> 端点 $a,b$ 处只用到单侧连续 (来自条件 (1)), 不要求可导.</p>
+      <p>(4) <strong>三条是充分条件, 不是必要条件.</strong> $f(x)=x^{2}$ 在 $[-1,1]$ 上 $f(-1)\neq f(1)$, 条件 (3) 不成立, 但仍有 $f^{\prime}(0)=0$. 因此"验证条件失败"不能推出"结论一定不成立".</p>
+      <p>(5) <strong>三条都不能再减弱.</strong> 连续不能减弱为"有定义", 可导不能减弱为"连续", $f(a)=f(b)$ 不能删去, 三种反例已在上面的"注意"框中逐个列出.</p>
+    </div>
+
+    <div class="box-result">
+      <div class="res-label">关键前提与逻辑链条</div>
+      <p>整个证明只依赖两个更基本的结论: 一是<strong>闭区间上连续函数的最值定理</strong> (本质是实数系的完备性, 即确界原理); 二是<strong>极限的保号性</strong> (导数作为双侧极限, 其符号被两侧差商的符号锁死).</p>
+      <div class="box-formula">$$\text{确界原理}\ \Longrightarrow\ \text{最值定理}\ \Longrightarrow\ \text{Fermat 引理}\ \Longrightarrow\ \text{Rolle 定理}\ \Longrightarrow\ \text{Lagrange 定理}\ \Longrightarrow\ \text{Cauchy 定理}.$$</div>
+      <p>还要说明一点: <strong>Rolle 定理本身的证明不需要构造辅助函数</strong>, 它就是"最值定理 + Fermat 引理"的直接组合. 反过来, Rolle 定理正是<em>构造辅助函数</em>的工具: 把欲证的结论移项成"某个函数 $F$ 的导数为零", 再对 $F$ 用 Rolle 定理. 例 1.2 与本页"拉格朗日中值定理"一节的证明 $F(x)=f(x)-\dfrac{f(b)-f(a)}{b-a}(x-a)$ 都是这个套路.</p>
+    </div>
+
+    <div class="sec-title">三、Rolle 定理的应用</div>
 
     <div class="box-example">
       <div class="ex-label">例 1.1</div>
